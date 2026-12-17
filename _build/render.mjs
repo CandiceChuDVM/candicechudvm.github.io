@@ -864,7 +864,7 @@ function renderAbout(site, d) {
 ${sectionTitle(a.bioTitle)}
 <p class="src-note" style="margin-bottom:18px;">${rich(a.bioNote)}</p>
 <div class="bio-stack">
-${bioCard('short-bio', 'Short bio', a.shortBio)}
+${Array.isArray(a.shortBio) ? bioCard('short-bio', 'Short bio', null, a.shortBio) : bioCard('short-bio', 'Short bio', a.shortBio)}
 ${bioCard('full-bio', 'Full bio', null, a.bio)}
 </div>
 <div class="chip-row" style="margin:20px 0 8px;">${tags(a.interests)}</div>
